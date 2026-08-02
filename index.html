@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>リアルタイムチャート</title>
+<style>
+  :root {
+    color-scheme: light dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    background: #f5f5f7;
+    color: #1a1a1a;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background: #111318; color: #e6e6e6; }
+  }
+  header {
+    max-width: 1400px;
+    margin: 0 auto 16px;
+  }
+  h1 {
+    font-size: 1.3rem;
+    margin: 0 0 4px;
+  }
+  .sub {
+    font-size: 0.85rem;
+    opacity: 0.65;
+    margin: 0;
+  }
+  .grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+  }
+  @media (prefers-color-scheme: dark) {
+    .card { background: #1a1d24; box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+  }
+  .card-title {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(127,127,127,0.2);
+  }
+  .chart-wrap {
+    height: 420px;
+    width: 100%;
+  }
+  .tradingview-widget-container,
+  .tradingview-widget-container__widget {
+    height: 100%;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>リアルタイムチャート</h1>
+  <p class="sub">為替・暗号資産・コモディティ / TradingViewウィジェット埋め込み（要インターネット接続）</p>
+</header>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="card-title">ドル円（USD/JPY）</div>
+    <div class="chart-wrap">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+        {
+          "autosize": true,
+          "symbol": "OANDA:USDJPY",
+          "interval": "15",
+          "timezone": "Asia/Tokyo",
+          "theme": "light",
+          "style": "1",
+          "locale": "ja",
+          "enable_publishing": false,
+          "allow_symbol_change": true,
+          "calendar": false,
+          "support_host": "https://www.tradingview.com"
+        }
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">日経平均株価</div>
+    <div class="chart-wrap">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+        {
+          "autosize": true,
+          "symbol": "TVC:NI225",
+          "interval": "15",
+          "timezone": "Asia/Tokyo",
+          "theme": "light",
+          "style": "1",
+          "locale": "ja",
+          "enable_publishing": false,
+          "allow_symbol_change": true,
+          "calendar": false,
+          "support_host": "https://www.tradingview.com"
+        }
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">XRP/USD</div>
+    <div class="chart-wrap">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+        {
+          "autosize": true,
+          "symbol": "COINBASE:XRPUSD",
+          "interval": "15",
+          "timezone": "Asia/Tokyo",
+          "theme": "light",
+          "style": "1",
+          "locale": "ja",
+          "enable_publishing": false,
+          "allow_symbol_change": true,
+          "calendar": false,
+          "support_host": "https://www.tradingview.com"
+        }
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">ステラルーメン（XLM/USD）</div>
+    <div class="chart-wrap">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+        {
+          "autosize": true,
+          "symbol": "COINBASE:XLMUSD",
+          "interval": "15",
+          "timezone": "Asia/Tokyo",
+          "theme": "light",
+          "style": "1",
+          "locale": "ja",
+          "enable_publishing": false,
+          "allow_symbol_change": true,
+          "calendar": false,
+          "support_host": "https://www.tradingview.com"
+        }
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">金（GOLD / XAU-USD）</div>
+    <div class="chart-wrap">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+        {
+          "autosize": true,
+          "symbol": "OANDA:XAUUSD",
+          "interval": "15",
+          "timezone": "Asia/Tokyo",
+          "theme": "light",
+          "style": "1",
+          "locale": "ja",
+          "enable_publishing": false,
+          "allow_symbol_change": true,
+          "calendar": false,
+          "support_host": "https://www.tradingview.com"
+        }
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">銀（SILVER / XAG-USD）</div>
+    <div class="chart-wrap">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+        {
+          "autosize": true,
+          "symbol": "OANDA:XAGUSD",
+          "interval": "15",
+          "timezone": "Asia/Tokyo",
+          "theme": "light",
+          "style": "1",
+          "locale": "ja",
+          "enable_publishing": false,
+          "allow_symbol_change": true,
+          "calendar": false,
+          "support_host": "https://www.tradingview.com"
+        }
+        </script>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
