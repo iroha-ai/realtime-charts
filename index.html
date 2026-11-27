@@ -2,8 +2,19 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>リアルタイムチャート</title>
+<!-- アプリ化（PWA）：ホーム画面・デスクトップに追加すると、ブラウザの枠なしで開く -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="チャート">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root {
     color-scheme: light dark;
@@ -12,6 +23,9 @@
   body {
     margin: 0;
     padding: 16px;
+    /* iPhone のノッチ・ホームバーに重ならないように */
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+             max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
     background: #f5f5f7;
     color: #1a1a1a;
@@ -36,7 +50,8 @@
     max-width: 1400px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    /* スマホ幅（480px未満）でも横にはみ出さず1列になるように */
+    grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
     gap: 16px;
   }
   .card {
@@ -65,6 +80,20 @@
     height: 100%;
     width: 100%;
   }
+  .offline {
+    display: none;
+    max-width: 1400px;
+    margin: 0 auto 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: #fff4e0;
+    color: #7a4b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    .offline { background: #3a2c12; color: #f0c674; }
+  }
+  .offline.show { display: block; }
 </style>
 </head>
 <body>
@@ -73,6 +102,8 @@
   <h1>リアルタイムチャート</h1>
   <p class="sub">為替・暗号資産・コモディティ / TradingViewウィジェット埋め込み（要インターネット接続）</p>
 </header>
+
+<div id="offline" class="offline" role="status">オフラインのため、チャートを読み込めない。接続が戻ると自動で読み込み直す。</div>
 
 <div class="grid">
 
@@ -221,6 +252,28 @@
   </div>
 
 </div>
+
+<script>
+  // アプリ化（PWA）：サービスワーカーを登録して、インストールと起動を可能にする
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
+  // オフライン表示。オフラインで開いた後に接続が戻ったら、チャートを読み直す
+  (() => {
+    const banner = document.getElementById("offline");
+    const startedOffline = !navigator.onLine;
+    const update = () => banner.classList.toggle("show", !navigator.onLine);
+    update();
+    window.addEventListener("offline", update);
+    window.addEventListener("online", () => {
+      update();
+      if (startedOffline) location.reload();
+    });
+  })();
+</script>
 
 </body>
 </html>
